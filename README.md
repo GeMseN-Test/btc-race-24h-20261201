@@ -14,7 +14,7 @@ Entry for [Race a BTC trading bot live for 24 hours](https://make.fun/bounty/btc
 - **Entry:** buy 100% of cash when the close breaks above the highest close of the previous 120 bars (+0.05% buffer) *and* the 60-bar EMA is rising (slope vs 15 bars ago). No chasing of every wiggle — the breakout must be confirmed by the trend.
 - **Exit:** sell on a breakdown below the lowest close of the previous 60 bars (−0.1%), a trailing stop of −1.4% from the position peak (armed after +2%), or a hard stop-loss of −1.8% from entry.
 - **Circuit breakers:** at most 2 filled entries per race, stop entering after 2 losing exits, 60-bar cooldown after every exit.
-- **Fallbacks (so the bot always meets the 1-trade guardrail):** if no entry by bar 720, a dip-buy (0.6% off the 60-bar high + 0.2% recovery) may enter; if still 0 trades by bar 1320, buy at market.
+- **Fallbacks (so the bot always meets the 1-trade guardrail):** if no entry by bar 720, a dip-buy (0.6% off the 60-bar high + 0.2% recovery, only while the close is above the 60-bar EMA) may enter; if still 0 trades by bar 1320, buy at market.
 
 Why this shape: past BTC races were lost to overtrading (11–19 trades, fees eating every edge) while winners rode the trend with 1–4 trades. This bot makes 1 round trip on the dev window and never trades noise.
 
